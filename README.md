@@ -1,5 +1,11 @@
 **# README by Datatrans #**
 
+2026-12 Partially functions with PostgreSQL 18.7 on Ubuntu 26.04.
+Requires server source and wxWidgets 3.2:
+```
+sudo apt install postgresql-server-dev-18 libwxgtk3.2-dev
+```
+
 Codes have been changed to adapt PostgreSQL internal changes up to version 13.1:
 - No more relhasoids in pg_class.
 - No more cache_value, is_cycled, is_called in sequence object (since PostgreSQL 11).
@@ -42,12 +48,13 @@ additional drivers are required to communicate with the database server.
 
 pgAdmin3 is Free Software released under the PostgreSQL License.
 
-Typical configure option
+2026-12 Working configure option
 ------------------------
 ```
-$ bash bootstrap
-$ ./configure --prefix=/opt/pgadmin3bigsql --with-pgsql=/opt/pgsql/12 --with-libgcrypt CFLAGS=-fPIC CXXFLAGS=-fPIC
-$ make
-$ sudo make install
+bash bootstrap
+./configure --prefix=/opt/pgadmin3bigsql --with-wx-version=3.2 --with-pgsql=/usr/lib/postgresql/18/ --with-libgcrypt CFLAGS=-fPIC CXXFLAGS=-fPIC
+make
+sudo make install
 ```
+
 

@@ -20,7 +20,6 @@ AM_CONDITIONAL([SUN_CC], [test x$SUN_CC_COMPILER = xyes])
 AM_CONDITIONAL([SUN_CXX], [test x$SUN_CXX_COMPILER = xyes])
 
 # Checks for header files.
-AC_HEADER_STDC
 AC_CHECK_HEADERS([arpa/inet.h netdb.h netinet/in.h stdlib.h])
 AC_CHECK_HEADERS([errno.h fcntl.h stdio.h unistd.h sys/uio.h])
 AC_CHECK_HEADERS([sys/select.h sys/socket.h sys/ioctl.h sys/time.h])

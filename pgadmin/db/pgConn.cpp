@@ -264,8 +264,8 @@ bool pgConn::Initialize()
 		wxString sql = wxT("SET DateStyle=ISO;\nSET client_min_messages=notice;\n");
 		if (BackendMinimumVersion(9, 0))
 			sql += wxT("SET bytea_output=escape;\n");
-
-		sql += wxT("SELECT oid, pg_encoding_to_char(encoding) AS encoding, datlastsysoid\n")
+		//datlastsysoid deprecated.
+		sql += wxT("SELECT oid, pg_encoding_to_char(encoding) AS encoding, 0::oid as datlastsysoid\n")
 		       wxT("  FROM pg_database WHERE ");
 
 		if (save_oid)
